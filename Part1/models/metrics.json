@@ -8,6 +8,7 @@
     "Sp. Def",
     "Speed",
     "Generation",
+    "Mega",
     "Type 1",
     "Type 2"
   ],
@@ -17,15 +18,15 @@
   "test_rows": 160,
   "results": {
     "Logistic Regression": {
-      "accuracy": 0.91875,
-      "precision": 0.5,
+      "accuracy": 0.96875,
+      "precision": 0.7222222222222222,
       "recall": 1.0,
-      "f1": 0.6666666666666666,
-      "cv_f1": 0.7098182532665291,
+      "f1": 0.8387096774193549,
+      "cv_f1": 0.8348521044173218,
       "confusion_matrix": [
         [
-          134,
-          13
+          142,
+          5
         ],
         [
           0,
@@ -33,20 +34,20 @@
         ]
       ],
       "best_params": {
-        "model__C": 1,
+        "model__C": 10,
         "model__class_weight": "balanced"
       }
     },
     "Decision Tree": {
-      "accuracy": 0.925,
-      "precision": 0.5238095238095238,
+      "accuracy": 0.9625,
+      "precision": 0.7333333333333333,
       "recall": 0.8461538461538461,
-      "f1": 0.6470588235294118,
-      "cv_f1": 0.7459503459503459,
+      "f1": 0.7857142857142857,
+      "cv_f1": 0.8577805383022774,
       "confusion_matrix": [
         [
-          137,
-          10
+          143,
+          4
         ],
         [
           2,
@@ -55,30 +56,29 @@
       ],
       "best_params": {
         "model__class_weight": "balanced",
-        "model__max_depth": 3,
-        "model__min_samples_leaf": 1
+        "model__max_depth": 5,
+        "model__min_samples_leaf": 3
       }
     },
-    "Random Forest": {
-      "accuracy": 0.9375,
-      "precision": 0.5652173913043478,
-      "recall": 1.0,
-      "f1": 0.7222222222222222,
-      "cv_f1": 0.7537975528364851,
+    "K-Nearest Neighbours": {
+      "accuracy": 0.94375,
+      "precision": 0.7,
+      "recall": 0.5384615384615384,
+      "f1": 0.6086956521739131,
+      "cv_f1": 0.5854545454545454,
       "confusion_matrix": [
         [
-          137,
-          10
+          144,
+          3
         ],
         [
-          0,
-          13
+          6,
+          7
         ]
       ],
       "best_params": {
-        "model__class_weight": "balanced",
-        "model__max_depth": 10,
-        "model__min_samples_leaf": 3
+        "model__n_neighbors": 3,
+        "model__weights": "uniform"
       }
     }
   }

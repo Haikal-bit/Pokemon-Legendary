@@ -19,6 +19,7 @@ with slt.form("pokemon") :
         "Type 1" : slt.selectbox("Type 1", TYPES, index=None, placeholder="Choose Type"),
         "Type 2" : slt.selectbox("Type 2 (if any)", TYPES2, index=None, placeholder="Choose 2nd Type if any")
     }
+
     raw['Mega'] = slt.checkbox("Mega Evolution")
 
     columns = slt.columns(3)
@@ -37,9 +38,10 @@ with slt.form("pokemon") :
 
         if not error :
             try : 
-                legendary = predict(models[algorithm], data)
+                legendary, probability = predict(models[algorithm], data)
             except Exception as error :
                 slt.error(f"Prediction failed : {error}")
 
             else : 
                 slt.subheader("Legendary" if legendary else "Not Legendary")
+                slt.metric("Legendary probability", f"{probability:.1%}")

@@ -6,23 +6,24 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from sklearn.compose import ColumnTransformer
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_score, recall_score
 from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
+from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
 HERE = Path(__file__).parent
 OUT = HERE / "models"
-NUMERIC = ["Total", "HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed", "Generation"]
+NUMERIC = ["Total", "HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed", "Generation", "Mega"]
 CATEGORICAL = ["Type 1", "Type 2"]
 SEED = 42
 
 # 1. Data
 df = pd.read_csv(HERE / "Pokemon.csv")
 df["Type 2"] = df["Type 2"].fillna("None")
+df["Mega"] = df["Name"].str.contains("Mega ").astype(int)  # the space skips "Meganium"
 X, y, groups = df[NUMERIC + CATEGORICAL], df["Legendary"].astype(int), df["#"]
 
 # 2. Hold out about 20%; forms sharing a Pokedex number stay on one side
@@ -39,10 +40,9 @@ MODELS = {
         {"model__max_depth": [3, 5, 8, None], "model__min_samples_leaf": [1, 3, 5],
          "model__class_weight": [None, "balanced"]},
     ),
-    "Random Forest": (
-        RandomForestClassifier(n_estimators=200, random_state=SEED),
-        {"model__max_depth": [5, 10, None], "model__min_samples_leaf": [1, 3],
-         "model__class_weight": [None, "balanced"]},
+    "K-Nearest Neighbours": (
+        KNeighborsClassifier(),
+        {"model__n_neighbors": [3, 5, 7, 9, 11], "model__weights": ["uniform", "distance"]},
     ),
 }
 
